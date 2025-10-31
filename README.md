@@ -1,11 +1,8 @@
 # Chat Bot ZUIC
-Flask-based university chatbot that integrates OpenAI API, voice input, and PDF-based knowledge.
+Flask-based university chatbot that integrates OpenAI API
 
 ## Features
-- Voice input (Speech-to-Text)
-- Voice output (Text-to-Speech)
-- PDF knowledge retrieval
-- Smart responses using OpenAI
+
 
 ## Run locally
 ```bash
