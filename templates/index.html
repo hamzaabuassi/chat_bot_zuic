@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="h-full">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>مساعد مدارس جامعة الزرقاء</title>
+
+    <!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',  /* ✅ مهم جدًا */
+    theme: {
+      extend: {
+        colors: { brand: { 400:'#3a6f95', 500:'#265a7f', 600:'#1d4561' } },
+      },
+    },
+  };
+
+  if (
+    localStorage.theme === "dark" ||
+    (!("theme" in localStorage) && window.matchMedia("(prefers-color-scheme: dark)").matches)
+  ) { document.documentElement.classList.add("dark"); }
+  else { document.documentElement.classList.remove("dark"); }
+</script>
+
+
+
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+
+  <body
+    class="h-full bg-zinc-50 text-zinc-900 dark:bg-[#0f172a] dark:text-zinc-100 transition-colors duration-500"
+    style="font-family: 'Tajawal', system-ui, -apple-system, Segoe UI, Inter, Roboto, sans-serif"
+  >
+    <!-- خلفية زخرفية -->
+    <div class="bg-ornaments pointer-events-none" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <div class="min-h-screen flex flex-col">
+      <!-- Header -->
+      <header class="sticky top-0 z-40 border-b border-zinc-200/70 dark:border-zinc-800/70 bg-white/85 dark:bg-zinc-950/70 backdrop-blur">
+        <div class="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <!-- ✅ استخدم / وليس \ في المسار -->
+           <a href="https://zuis.edu.jo/site/index.php" target="_blank" rel="noopener" title="زيارة موقع مدارس جامعة الزرقاء" aria-label="زيارة موقع مدارس جامعة الزرقاء">
+  <img src="/static/img/488176751_694238253276658_3445203932303133116_n.jpg"
+       alt="شعار مدارس جامعة الزرقاء"
+       class="h-10 w-10 rounded-xl shadow ring-1 ring-white/30 cursor-pointer hover:opacity-90 transition" />
+</a>
+
+            <div>
+              <h1 class="text-lg font-semibold tracking-tight">مساعد مدارس جامعة الزرقاء</h1>
+              <p class="text-xs text-zinc-500 dark:text-zinc-400">منصة سؤال وجواب ذكية — لأولياء الأمور والطلبة والهيئة التدريسية</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            
+
+            <!-- زر تبديل المظهر -->
+            <button
+              id="themeBtn"
+              onclick="toggleTheme()"
+              class="inline-flex items-center gap-2 rounded-xl border border-zinc-200 dark:border-zinc-800 px-3 py-2 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-900 transition"
+              title="تبديل المظهر"
+            >
+              <span id="themeLabel">الوضع الداكن</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Hero -->
+      <section class="mx-auto max-w-6xl w-full px-4 mt-6">
+        <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-gradient-to-br from-brand-600/10 via-brand-500/10 to-transparent dark:from-brand-600/20 dark:via-brand-500/10 p-4">
+          <div class="flex items-center flex-wrap gap-4 justify-between">
+            <div class="flex items-center gap-3 text-brand-600 dark:text-brand-400">
+              <div class="edu-icon">
+                <svg viewBox="0 0 24 24" class="h-6 w-6"><path fill="currentColor" d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+              </div>
+              <div class="edu-icon delay-1">
+                <svg viewBox="0 0 24 24" class="h-6 w-6"><path fill="currentColor" d="M12 2a5 5 0 0 1 5 5v3h1a2 2 0 0 1 2 2v7h-6v-5H10v5H4v-7a2 2 0 0 1 2-2h1V7a5 5 0 0 1 5-5z"/></svg>
+              </div>
+              <div class="edu-icon delay-2">
+                <svg viewBox="0 0 24 24" class="h-6 w-6"><path fill="currentColor" d="m12 17 4-4h-3V3h-2v10H8z"/></svg>
+              </div>
+            </div>
+            <p class="text-sm text-zinc-600 dark:text-zinc-300">اكتب سؤالك وسيتم الرد بما يتوفر في ملفات المدرسة.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Chat -->
+      <main class="flex-1">
+        <div class="mx-auto max-w-4xl px-4 py-6">
+          <div id="chat" class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-sm overflow-hidden" style="min-height:60vh">
+            <!-- رسائل -->
+            <div id="messages" class="space-y-4 p-4 overflow-y-auto" style="max-height:60vh"></div>
+
+            <!-- المؤلف -->
+            <div class="border-t border-zinc-200 dark:border-zinc-800 p-3">
+              <form id="chatForm" class="flex items-end gap-2">
+                <textarea id="prompt" rows="1" placeholder="اكتب سؤالك هنا" class="flex-1 resize-none rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500/50 text-sm"></textarea>
+                <button id="sendBtn" type="submit" class="inline-flex items-center gap-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white px-4 py-2 text-sm font-medium shadow transition disabled:opacity-60 disabled:cursor-not-allowed">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4z"/></svg>
+                  إرسال
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer class="border-t border-zinc-200/70 dark:border-zinc-800/70">
+        <div class="mx-auto max-w-6xl px-4 py-4 text-xs text-zinc-500 dark:text-zinc-400">
+          © رياض ومدارس جامعة الزرقاء
+        </div>
+      </footer>
+    </div>
+
+    <!-- سكربت يضمن عمل زر الثيم حتى بدون app.js -->
+    <script>
+      (function initTheme() {
+        try {
+          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const saved = localStorage.getItem("theme");
+          if (saved === "dark" || (!saved && prefersDark)) {
+            document.documentElement.classList.add("dark");
+          } else {
+            document.documentElement.classList.remove("dark");
+          }
+          updateThemeLabel();
+        } catch (e) {}
+      })();
+
+      function toggleTheme() {
+        const root = document.documentElement;
+        if (root.classList.contains("dark")) {
+          root.classList.remove("dark");
+          localStorage.setItem("theme", "light");
+        } else {
+          root.classList.add("dark");
+          localStorage.setItem("theme", "dark");
+        }
+        updateThemeLabel();
+      }
+
+      function updateThemeLabel() {
+        const isDark = document.documentElement.classList.contains("dark");
+        const label = document.getElementById("themeLabel");
+        if (label) label.textContent = isDark ? "الوضع الفاتح" : "الوضع الداكن";
+      }
+    </script>
+
+    <!-- سكربتات المشروع -->
+    <script src="/static/js/app.js"></script>
+  </body>
+</html>
